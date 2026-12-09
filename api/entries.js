@@ -25,6 +25,7 @@ function clean(e) {
     pinned: String(e.pinned || ""),
     notes: Array.isArray(e.notes) ? e.notes.map((n) => ({ h: String((n && n.h) || ""), t: String((n && n.t) || "") })) : [],
   };
+  if (Number.isInteger(e.no) && e.no > 0 && e.no < 100000) out.no = e.no; // permanent serial number shown as #N
   if (e.yt && typeof e.yt === "object" && e.yt.id) out.yt = { id: String(e.yt.id), views: Number.isFinite(e.yt.views) ? e.yt.views : null, match: e.yt.match, tab: e.yt.tab === "videos" ? "videos" : "shorts" };
   if (JSON.stringify(out).length > 90000) throw new Error("entry too large: " + e.id);
   return out;
